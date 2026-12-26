@@ -1,14 +1,60 @@
 ---
-const { platform, username} = Astro.props;
-
+const { platform, username } = Astro.props;
+const profile = platform === 'linkedin' ? 'in/' + username : username;
 ---
 
-{platform === 'linkedin' ? <a href={`https://www.${platform}.com/in/${username}`}>{platform}</a> : <a href={`https://www.${platform}.com/${username}`}>{platform}</a>}
+<a class="social-link" href={`https://www.${platform}.com/${profile}`}>
+    <img src={`/bootstrap-${platform}.svg`} alt="" width="20" height="20" />
+    {platform === 'linkedin' ? 'LinkedIn' : 'GitHub'}
+</a>
+
+<script>
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.social-link')) {
+        const icon = link.querySelector('img')!;
+        let jump: Animation | undefined;
+
+        function bounce() {
+            if (reducedMotion.matches) return;
+            jump?.cancel();
+            jump = icon.animate([
+                { transform: 'translateY(0) rotate(0)', easing: 'ease-out' },
+                { transform: 'translateY(-0.5em) rotate(-5deg)', offset: 0.45, easing: 'ease-in' },
+                { transform: 'translateY(0) rotate(3deg)', offset: 0.85 },
+                { transform: 'translateY(0) rotate(0)' },
+            ], 400);
+            return jump;
+        }
+
+        link.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'touch' && !jump?.onfinish) bounce();
+        });
+        link.addEventListener('click', event => {
+            const animation = bounce();
+            if (!animation || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || event.button !== 0) return;
+            // Let the logo land before navigating in this tab.
+            event.preventDefault();
+            animation.onfinish = () => window.location.assign(link.href);
+        });
+    }
+</script>
+
 <style>
-    a {
+    .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
         padding: 0.5rem 1rem;
         color: white;
         background-color: #4c1d95;
         text-decoration: none;
+    }
+    img {
+        width: 1.15em;
+        height: 1.15em;
+        filter: brightness(0) invert(1);
+        transform-origin: bottom center;
+        pointer-events: none;
     }
 </style>
