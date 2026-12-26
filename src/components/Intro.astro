@@ -19,6 +19,14 @@ import '../styles/globals.css';
         <h1>
             Hi, I'm Michael Ryu.
         </h1>
+        <p class="scroll-hint">
+            Scroll down for more info!
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18m-7-7 7 7 7-7" />
+            </svg>
+        </p>
     </div>
     <div class="intro-transition" aria-hidden="true"></div>
     <div class="page-content">
@@ -88,13 +96,34 @@ import '../styles/globals.css';
         z-index: 999;
         text-align: center;
     }
+    .scroll-hint {
+        grid-row: 3;
+        place-self: end;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: clamp(1rem, 3vw, 2.5rem);
+        color: #d3d3d3;
+        font: 0.875rem/1.5 'Poppins', sans-serif;
+    }
+    @keyframes arrowDrift {
+        from { transform: translateY(-2px); }
+        to { transform: translateY(2px); }
+    }
     @keyframes fadeInAnimation {
         from { opacity: 0; }
         to { opacity: 1; }
     }
     @media (prefers-reduced-motion: no-preference) {
-        h1 {
+        h1, .scroll-hint {
             animation: fadeInAnimation 6s ease;
+        }
+        .scroll-hint {
+            animation-delay: 2s;
+            animation-fill-mode: backwards;
+        }
+        .scroll-hint svg {
+            animation: arrowDrift 1.6s ease-in-out infinite alternate;
         }
     }
 </style>
