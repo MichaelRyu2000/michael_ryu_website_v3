@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro';
+import '../styles/globals.css'
+
+const pageTitle = "About me";
+const identity = {
+    firstName: "Michael",
+    lastName: "Ryu",
+    country: "USA",
+    occupation: "Software Enginner/Site Reliability Engineer/Application Developer",
+    hobbies: ["Reading", "Kendo"]
+};
+
+const skills = ["Python", "Oracle SQL", "Dynatrace", "Monitoring/Observability", "Program Management"]
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase";
+---
+<style define:vars=({skillColor, fontWeight, textCase})>
+    h1 {
+    color: purple;
+    font-size: 4rem;
+    }
+    .skill {
+        color: var(--skillColor);
+        font-weight: var(--fontWeight);
+        text-transform: var(--textCase);
+    }
+</style>
+
+<Layout>
+    <Header />
+    <h1>{pageTitle}</h1>
+    <h2>Testing out the astro web framework!</h2>
+    <p>Working through the Astro docs tutorial.</p>
+
+    <p>Here is some info on me: </p>
+    <ul>
+        <li>My name is {identity.firstName + " " + identity.lastName}</li>
+        <li>I live in the {identity.country} where my title is {identity.occupation}</li>
+        {identity.hobbies.length >= 2 && 
+            <li>Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}</li>
+        }
+    </ul>
+    <p> My skills are:</p>
+    <ul>
+        {skills.map((skill) => <li class="skill">{skill}</li>)}
+    </ul>
+    <script>
+		import '../scripts/menu.js'
+	</script>
+</Layout>
